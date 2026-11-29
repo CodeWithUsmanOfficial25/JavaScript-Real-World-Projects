@@ -1,0 +1,68 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Subscription Guardian</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page="dashboard">
+        <span class="brand-icon">S</span>
+        <span>Sub<span class="brand-highlight">Guardian</span></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="navigation">
+        <button class="nav-link active" data-page="dashboard"><span>â–¦</span> Overview</button>
+        <button class="nav-link" data-page="subscriptions"><span>â—ˆ</span> My Subscriptions</button>
+        <button class="nav-link" data-page="calendar"><span>â–¦</span> Payment Calendar</button>
+        <div class="nav-divider"></div>
+        <div class="workspace-label">INSIGHTS</div>
+        <button class="nav-link" data-page="analytics"><span>â–¥</span> Analytics</button>
+        <button class="nav-link" data-page="insights"><span>âœ§</span> Smart Insights</button>
+        <div class="nav-divider"></div>
+        <div class="workspace-label">PREFERENCES</div>
+        <button class="nav-link" data-page="settings"><span>âš™</span> Settings</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip">
+          <span class="tip-icon">âœ¦</span>
+          <strong>Stay in control</strong>
+          <p>Track every renewal. Make smarter spending decisions.</p>
+        </div>
+        <div class="profile">
+          <div class="avatar">U</div>
+          <div><strong>My Workspace</strong><small>Personal account</small></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle">â˜°</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="pageName">Overview</strong></div>
+        <div class="topbar-actions">
+          <span class="live-indicator">â— All changes saved locally</span>
+          <button class="icon-button" data-page="settings" title="Settings">âš™</button>
+          <div class="avatar small-avatar">U</div>
+        </div>
+      </header>
+      <section id="pageContent" class="page-content"></section>
+      <footer class="footer">SUBSCRIPTION GUARDIAN <span>â€¢</span> Your subscriptions, under control.</footer>
+    </main>
+  </div>
+  <div id="modalRoot"></div>
+  <div id="toastRoot" class="toast-root"></div>
+</body>
+</html>
+

@@ -1,0 +1,9 @@
+﻿/* Shared UI components */
+.form-hint{font-size:10px;color:var(--muted);line-height:1.5}
+.progress-track{height:7px;background:#2a4140;border-radius:20px;overflow:hidden}
+.progress-fill{height:100%;border-radius:20px;background:var(--green)}
+
+/* Component polish */
+.progress-track { background:#1a3025;border:1px solid rgba(143,190,169,.12); }
+.progress-fill { background:linear-gradient(90deg,#54d98b,#b5ff80);box-shadow:0 0 14px rgba(140,240,107,.25); }
+.form-hint { color:#8fa99a;line-height:1.65; }
