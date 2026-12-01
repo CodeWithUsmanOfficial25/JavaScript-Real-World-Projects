@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f7fb">
+<meta name="description" content="BillWise personal finance workspace">
+<title>BillWise — Finance Workspace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/global.css">
+<link rel="stylesheet" href="styles/app.css">
+<script src="src/dashboard.js" defer></script>
+</head>
+<body class="app-body">
+<div class="app-shell">
+<header class="app-header">
+  <a class="app-brand" href="index.html"><span class="brand-symbol">B.</span><span>billwise<small>FINANCE WORKSPACE</small></span></a>
+  <nav class="app-nav" id="main-nav" aria-label="Application navigation">
+    <button class="nav-link active" data-page="overview">Overview</button>
+    <button class="nav-link" data-page="accounts">Accounts</button>
+    <button class="nav-link" data-page="transactions">Transactions</button>
+    <button class="nav-link" data-page="bills">Bills</button>
+    <button class="nav-link" data-page="calendar">Calendar</button>
+    <button class="nav-link" data-page="budget">Budget</button>
+    <button class="nav-link" data-page="analytics">Analytics</button>
+    <button class="nav-link" data-page="goals">Goals</button>
+    <button class="nav-link" data-page="reports">Reports</button>
+    <button class="nav-link" data-page="settings">Settings</button>
+    <button class="nav-link" data-page="contact">Contact</button>
+    <button class="nav-link" data-page="feedback">Feedback</button>
+  </nav>
+  <div class="header-tools"><span class="today-label" id="today-label"></span><button class="avatar-button" id="profile-button" aria-label="Open settings">U</button><button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation">☰</button></div>
+</header>
+<main class="workspace">
+  <div id="page-root" aria-live="polite"></div>
+</main>
+<footer class="app-footer"><span>BillWise · Clarity for every rupee.</span><span><button class="footer-link" data-page="contact">Contact</button> · <button class="footer-link" data-page="feedback">Send feedback</button> · Local-first personal finance workspace</span></footer>
+</div>
+<div class="modal-backdrop" id="modal-backdrop" hidden>
+  <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-head"><div><span class="eyebrow">BILLWISE WORKSPACE</span><h2 id="modal-title">Add item</h2></div><button class="icon-button" id="modal-close" aria-label="Close dialog">×</button></div>
+    <form id="record-form"><div class="form-grid" id="form-fields"></div><div class="modal-actions"><button type="button" class="button button-quiet" id="modal-cancel">Cancel</button><button type="submit" class="button button-primary">Save changes</button></div></form>
+  </section>
+</div>
+<div class="toast-region" id="toast-region" aria-live="polite"></div>
+</body>
+</html>
