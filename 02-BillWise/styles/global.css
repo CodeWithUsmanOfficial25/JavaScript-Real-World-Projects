@@ -1,0 +1,21 @@
+﻿:root {
+    font-family: "DM Sans", sans-serif;
+    color: #192b3e;
+    background: #f5f7fa;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    --navy: #142a3d;
+    --blue: #3869ed;
+    --muted: #8290a0;
+    --green: #28b88c;
+    --surface: #ffffff;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible { outline: 3px solid #5681ff; outline-offset: 4px; }
+::selection { background: #d5e4ff; color: var(--navy); }
