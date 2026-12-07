@@ -1,0 +1,12 @@
+EcoTrack CSS + Floating Island Upgrade
+
+1. Backup your existing 03-EcoTrack folder.
+2. Copy the css and assets folders from this package into 03-EcoTrack.
+3. Allow style.css to be replaced.
+4. Keep index.html and JavaScript files unchanged.
+
+The hero island is added through CSS using:
+../assets/floating-eco-island.png
+
+The animation is a CSS floating / depth effect with orbital accents.
+It is not a real-time 3D model.
