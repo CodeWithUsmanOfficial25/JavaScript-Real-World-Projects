@@ -1,0 +1,426 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f3f0e9">
+    <meta name="description" content="Keep every important document organized and never miss an expiry date.">
+    <title>DueDate — Document Expiry Radar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <header class="site-header">
+        <a href="#" class="brand" aria-label="DueDate home">
+            <span class="brand-mark">d.</span>
+            <span>due<span class="brand-light">date</span></span>
+        </a>
+
+        <nav class="main-nav" aria-label="Main navigation">
+            <button class="nav-link active" data-page="home">Home</button>
+            <button class="nav-link" data-page="documents">Documents</button>
+            <button class="nav-link" data-page="timeline">Timeline</button>
+            <button class="nav-link" data-page="insights">Insights</button>
+            <button class="nav-link" data-page="contact">Contact</button>
+        </nav>
+
+        <button class="profile-button" id="settingsBtn" aria-label="Settings">
+            <span>U</span>
+        </button>
+    </header>
+
+    <main>
+
+        <section class="page active" id="homePage">
+
+            <div class="hero">
+                <div class="hero-copy">
+                    <span class="eyebrow"><span class="live-dot"></span> YOUR PERSONAL DOCUMENT SPACE</span>
+                    <h1>Life moves fast.<br><em>Don't miss a date.</em></h1>
+                    <p class="hero-description">
+                        Your important documents deserve a little attention.
+                        Keep everything together, stay ahead of expiry dates,
+                        and enjoy one less thing to worry about.
+                    </p>
+
+                    <div class="hero-actions">
+                        <button class="primary-button" id="heroAddBtn">
+                            Add a document <span>↗</span>
+                        </button>
+                        <button class="text-button" data-page="documents">
+                            Explore documents →
+                        </button>
+                    </div>
+
+                    <div class="hero-note">
+                        <span class="note-icon">✳</span>
+                        A calmer way to stay organized.
+                    </div>
+                </div>
+
+                <div class="hero-art">
+                    <div class="art-orbit orbit-one"></div>
+                    <div class="art-orbit orbit-two"></div>
+
+                    <div class="floating-chip chip-top">
+                        <span class="chip-symbol">✦</span>
+                        Always one step ahead
+                    </div>
+
+                    <div class="passport-card">
+                        <div class="passport-top">
+                            <span>DOCUMENT VAULT</span>
+                            <span>01 / 04</span>
+                        </div>
+                        <div class="passport-symbol">◈</div>
+                        <div class="passport-name">Your documents.</div>
+                        <div class="passport-subtitle">Safe. Organized. On time.</div>
+                        <div class="passport-bottom">
+                            <span>PERSONAL COLLECTION</span>
+                            <span>✳</span>
+                        </div>
+                    </div>
+
+                    <div class="floating-chip chip-bottom">
+                        <span class="success-symbol">✓</span>
+                        No missed renewals
+                    </div>
+
+                    <div class="mini-calendar">
+                        <div class="calendar-head">
+                            <span>UP NEXT</span>
+                            <span>✦</span>
+                        </div>
+                        <strong>Passport</strong>
+                        <div class="calendar-date">30 <small>NOV</small></div>
+                        <span class="calendar-status">Renewal approaching</span>
+                    </div>
+                </div>
+            </div>
+
+            <section class="collection-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">A LITTLE OVERVIEW</span>
+                        <h2>Your document universe.</h2>
+                    </div>
+                    <button class="text-button" data-page="documents">View collection →</button>
+                </div>
+
+                <div class="stats-grid">
+                    <article class="stat-card stat-lilac">
+                        <span class="stat-icon">▤</span>
+                        <span class="stat-label">Total documents</span>
+                        <strong id="totalCount">0</strong>
+                        <span class="stat-caption">Your complete collection</span>
+                    </article>
+
+                    <article class="stat-card stat-peach">
+                        <span class="stat-icon">◷</span>
+                        <span class="stat-label">Expiring soon</span>
+                        <strong id="soonCount">0</strong>
+                        <span class="stat-caption">Within the next 30 days</span>
+                    </article>
+
+                    <article class="stat-card stat-mint">
+                        <span class="stat-icon">✓</span>
+                        <span class="stat-label">Up to date</span>
+                        <strong id="validCount">0</strong>
+                        <span class="stat-caption">Looking good so far</span>
+                    </article>
+
+                    <article class="stat-card stat-rose">
+                        <span class="stat-icon">!</span>
+                        <span class="stat-label">Expired</span>
+                        <strong id="expiredCount">0</strong>
+                        <span class="stat-caption">Need your attention</span>
+                    </article>
+                </div>
+            </section>
+
+            <section class="upcoming-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">KEEP AN EYE ON</span>
+                        <h2>Coming up next.</h2>
+                    </div>
+                    <button class="text-button" data-page="timeline">Full timeline →</button>
+                </div>
+                <div id="homeUpcoming" class="upcoming-list"></div>
+            </section>
+        </section>
+
+        <section class="page" id="documentsPage">
+            <div class="page-intro">
+                <span class="eyebrow">YOUR PERSONAL COLLECTION</span>
+                <h1>Everything in <em>one place.</em></h1>
+                <p>Find your documents, check their status and keep your collection up to date.</p>
+            </div>
+
+            <div class="toolbar">
+                <label class="search-box">
+                    <span>⌕</span>
+                    <input type="search" id="searchInput" placeholder="Search your documents..." aria-label="Search documents">
+                </label>
+
+                <select id="filterSelect" aria-label="Filter documents">
+                    <option value="all">All documents</option>
+                    <option value="valid">Up to date</option>
+                    <option value="soon">Expiring soon</option>
+                    <option value="expired">Expired</option>
+                    <option value="unknown">No expiry date</option>
+                </select>
+
+                <button class="primary-button" id="addDocumentBtn">+ Add document</button>
+            </div>
+
+            <div class="document-grid" id="documentGrid"></div>
+            <div class="empty-state hidden" id="emptyState">
+                <span>◈</span>
+                <h3>Nothing here yet.</h3>
+                <p>Try another search or add your first document.</p>
+                <button class="primary-button" id="emptyAddBtn">Add a document</button>
+            </div>
+        </section>
+
+        <section class="page" id="timelinePage">
+            <div class="page-intro">
+                <span class="eyebrow">LOOKING AHEAD</span>
+                <h1>Time is <em>on your side.</em></h1>
+                <p>A simple view of the dates that matter, so nothing catches you by surprise.</p>
+            </div>
+
+            <div class="timeline-summary">
+                <span>YOUR UPCOMING RENEWALS</span>
+                <strong id="timelineCount">0 documents</strong>
+            </div>
+            <div class="timeline-list" id="timelineList"></div>
+        </section>
+
+        <section class="page" id="insightsPage">
+            <div class="page-intro">
+                <span class="eyebrow">THE BIGGER PICTURE</span>
+                <h1>A clearer view of <em>your records.</em></h1>
+                <p>Understand your document collection at a glance.</p>
+            </div>
+
+            <div class="insight-layout">
+                <article class="insight-card insight-main">
+                    <span class="eyebrow">COLLECTION HEALTH</span>
+                    <h2>Your documents, summarized.</h2>
+                    <div class="health-number" id="healthPercentage">0%</div>
+                    <p>Percentage of your dated documents that are currently up to date.</p>
+                    <div class="health-track">
+                        <div class="health-fill" id="healthFill"></div>
+                    </div>
+                </article>
+
+                <article class="insight-card">
+                    <span class="eyebrow">DOCUMENT BREAKDOWN</span>
+                    <h2>By status</h2>
+                    <div id="breakdownList" class="breakdown-list"></div>
+                </article>
+            </div>
+
+            <div class="insight-card category-insight">
+                <span class="eyebrow">YOUR CATEGORIES</span>
+                <h2>What's in your vault?</h2>
+                <div id="categoryBreakdown" class="category-breakdown"></div>
+            </div>
+        </section>
+
+        <section class="page" id="settingsPage">
+            <div class="page-intro">
+                <span class="eyebrow">YOUR SPACE, YOUR RULES</span>
+                <h1>Make it <em>yours.</em></h1>
+                <p>Manage your local collection and notification preferences.</p>
+            </div>
+
+            <div class="settings-panel">
+                <div class="setting-row">
+                    <div>
+                        <h3>Expiry reminder window</h3>
+                        <p>Choose how early a document should be marked as expiring soon.</p>
+                    </div>
+                    <select id="reminderDays">
+                        <option value="7">7 days</option>
+                        <option value="15">15 days</option>
+                        <option value="30" selected>30 days</option>
+                        <option value="60">60 days</option>
+                        <option value="90">90 days</option>
+                    </select>
+                </div>
+
+                <div class="setting-row">
+                    <div>
+                        <h3>Local data storage</h3>
+                        <p>Your documents are stored in this browser using LocalStorage.</p>
+                    </div>
+                    <span class="storage-label">● Active</span>
+                </div>
+
+                <div class="setting-row">
+                    <div>
+                        <h3>Export your collection</h3>
+                        <p>Download a JSON backup of your document records.</p>
+                    </div>
+                    <button class="secondary-button" id="exportBtn">Export data ↓</button>
+                </div>
+
+                <div class="setting-row danger-row">
+                    <div>
+                        <h3>Clear your collection</h3>
+                        <p>Remove all saved document records from this browser.</p>
+                    </div>
+                    <button class="danger-button" id="clearBtn">Clear collection</button>
+                </div>
+            </div>
+        </section>
+            <section class="page" id="contactPage">
+            <div class="page-intro">
+                <span class="eyebrow">LET'S CONNECT</span>
+                <h1>Your thoughts <em>matter.</em></h1>
+                <p>Have an idea, suggestion or something you'd like to share? We'd love to hear it.</p>
+            </div>
+
+            <div class="contact-layout">
+                <div class="contact-copy">
+                    <span class="contact-symbol">✳</span>
+                    <span class="eyebrow">A BETTER EXPERIENCE STARTS WITH YOU</span>
+                    <h2>Help us make DueDate better.</h2>
+                    <p>Your feedback helps identify what works, what needs improvement and what should come next.</p>
+                    <div class="contact-note">
+                        <span>✦</span>
+                        Every suggestion counts.
+                    </div>
+                    <div class="contact-note">
+                        <span>◈</span>
+                        Simple, organized and user-focused.
+                    </div>
+                </div>
+
+                <form class="feedback-form" id="feedbackForm">
+                    <span class="eyebrow">CONTACT & FEEDBACK</span>
+                    <h2>Send us a message.</h2>
+
+                    <label class="field-label">
+                        Your name
+                        <input type="text" id="feedbackName" maxlength="80" required placeholder="Enter your name">
+                    </label>
+
+                    <label class="field-label">
+                        Email address
+                        <input type="email" id="feedbackEmail" maxlength="120" required placeholder="you@example.com">
+                    </label>
+
+                    <label class="field-label">
+                        What is this about?
+                        <select id="feedbackType" required>
+                            <option value="General feedback">General feedback</option>
+                            <option value="Suggestion">Suggestion</option>
+                            <option value="Bug report">Bug report</option>
+                            <option value="Feature request">Feature request</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </label>
+
+                    <label class="field-label">
+                        Your experience
+                        <select id="feedbackRating" required>
+                            <option value="5">★★★★★ — Excellent</option>
+                            <option value="4">★★★★☆ — Very good</option>
+                            <option value="3">★★★☆☆ — Average</option>
+                            <option value="2">★★☆☆☆ — Needs improvement</option>
+                            <option value="1">★☆☆☆☆ — Poor</option>
+                        </select>
+                    </label>
+
+                    <label class="field-label">
+                        Your message
+                        <textarea id="feedbackMessage" rows="5" maxlength="1000" required placeholder="Tell us what you think..."></textarea>
+                    </label>
+
+                    <button class="primary-button" type="submit">Submit feedback ↗</button>
+                    <p class="feedback-disclaimer">Frontend demo: submissions are saved only in this browser. No email is sent to a server.</p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a href="#" class="brand footer-brand">
+            <span class="brand-mark">d.</span>
+            <span>due<span class="brand-light">date</span></span>
+        </a>
+        <p>A little more organized, every day.</p>
+        <span>DOCUMENT EXPIRY RADAR · 2026</span>
+            <button class="text-button footer-contact" data-page="contact">Contact & feedback ↗</button>
+    </footer>
+
+    <dialog class="document-modal" id="documentModal">
+        <form id="documentForm">
+            <div class="modal-header">
+                <div>
+                    <span class="eyebrow">YOUR DOCUMENT VAULT</span>
+                    <h2 id="modalTitle">Add a document.</h2>
+                </div>
+                <button type="button" class="close-button" id="closeModal" aria-label="Close">×</button>
+            </div>
+
+            <input type="hidden" id="documentId">
+
+            <label class="field-label">
+                Document name
+                <input type="text" id="docName" maxlength="80" placeholder="e.g. Passport" required>
+            </label>
+
+            <label class="field-label">
+                Category
+                <select id="docCategory" required>
+                    <option value="Identity">Identity</option>
+                    <option value="Education">Education</option>
+                    <option value="Finance">Finance</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Vehicle">Vehicle</option>
+                    <option value="Employment">Employment</option>
+                    <option value="Insurance">Insurance</option>
+                    <option value="Other">Other</option>
+                </select>
+            </label>
+
+            <label class="field-label">
+                Issue date
+                <input type="date" id="issueDate">
+            </label>
+
+            <label class="field-label">
+                Expiry date
+                <input type="date" id="expiryDate">
+            </label>
+
+            <label class="field-label">
+                Notes
+                <textarea id="docNotes" rows="3" maxlength="500" placeholder="Add any useful details..."></textarea>
+            </label>
+
+            <p class="form-error" id="formError" role="alert"></p>
+
+            <div class="modal-actions">
+                <button type="button" class="secondary-button" id="cancelModal">Cancel</button>
+                <button type="submit" class="primary-button">Save document ↗</button>
+            </div>
+        </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
+
