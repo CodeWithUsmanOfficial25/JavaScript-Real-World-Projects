@@ -1,0 +1,167 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#eff8d9">
+<meta name="description" content="Smart Pantry Manager - manage food inventory, expiry dates, shopping lists and food waste.">
+<title>Freshly — Smart Pantry Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="ambient ambient-one"></div>
+<div class="ambient ambient-two"></div>
+
+<main class="app-shell">
+  <header class="topbar">
+    <a class="brand" href="#" data-page="overview">
+      <span class="brand-mark">✿</span>
+      <span>freshly<span class="brand-dot">.</span><small>SMART PANTRY</small></span>
+    </a>
+    <div class="top-search">
+      <span>⌕</span>
+      <input id="globalSearch" placeholder="Search your pantry items..." autocomplete="off">
+      <kbd>⌘ K</kbd>
+    </div>
+    <div class="top-actions">
+      <button class="icon-button" id="notificationBtn" title="Expiry notifications">♡<span class="notification-dot" id="notificationDot"></span></button>
+      <button class="icon-button" id="topShoppingBtn" title="Shopping list">▢<span class="notification-count" id="shoppingCount">0</span></button>
+      <div class="avatar">U</div>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-heading">WORKSPACE</div>
+      <nav class="main-nav">
+        <button class="nav-link active" data-page="overview"><span>▦</span> Overview</button>
+        <button class="nav-link" data-page="pantry"><span>◫</span> My Pantry</button>
+        <button class="nav-link" data-page="expiry"><span>◷</span> Expiry Radar <span class="nav-count" id="expiryCount">0</span></button>
+        <button class="nav-link" data-page="shopping"><span>☷</span> Shopping List</button>
+        <button class="nav-link" data-page="analytics"><span>▥</span> Waste Analytics</button>
+        <button class="nav-link" data-page="insights"><span>✧</span> Smart Insights</button>
+      </nav>
+
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-heading">CATEGORIES</div>
+      <nav class="category-nav">
+        <button class="category-link" data-category="Fruits & Vegetables"><i class="cat-dot green"></i> Fruits & Vegetables</button>
+        <button class="category-link" data-category="Dairy"><i class="cat-dot yellow"></i> Dairy</button>
+        <button class="category-link" data-category="Meat & Fish"><i class="cat-dot red"></i> Meat & Fish</button>
+        <button class="category-link" data-category="Bakery"><i class="cat-dot orange"></i> Bakery</button>
+        <button class="category-link" data-category="Beverages"><i class="cat-dot blue"></i> Beverages</button>
+        <button class="category-link" data-category="Other"><i class="cat-dot purple"></i> Other</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="tip-card">
+          <span class="tip-icon">🌱</span>
+          <strong>Little changes, big impact.</strong>
+          <p>Track your food and make every item count.</p>
+        </div>
+        <div class="profile-row"><div class="profile-avatar">U</div><div><strong>My Kitchen</strong><small>Personal workspace</small></div><span>•••</span></div>
+      </div>
+    </aside>
+
+    <section class="content-area">
+      <div class="mobile-welcome">
+        <span class="eyebrow">YOUR KITCHEN, SIMPLIFIED</span>
+        <h1>Good things are growing.</h1>
+      </div>
+
+      <section id="page-overview" class="page active">
+        <div class="welcome-row">
+          <div><span class="eyebrow">MONDAY, YOUR PANTRY IS READY</span><h1>Good things are growing. <span>🌿</span></h1><p>Here's what's happening in your kitchen today.</p></div>
+          <button class="primary-button" id="addItemBtn">＋ Add new item</button>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card stat-green"><div class="stat-top"><span>Total items</span><span class="stat-icon">◫</span></div><strong id="totalItems">0</strong><small>Items in your kitchen</small><div class="stat-decoration">✳</div></article>
+          <article class="stat-card stat-peach"><div class="stat-top"><span>Expiring soon</span><span class="stat-icon">◷</span></div><strong id="expiringItems">0</strong><small>Within the next 3 days</small><div class="stat-decoration">◌</div></article>
+          <article class="stat-card stat-blue"><div class="stat-top"><span>Low stock</span><span class="stat-icon">↘</span></div><strong id="lowStock">0</strong><small>Items need restocking</small><div class="stat-decoration">✧</div></article>
+          <article class="stat-card stat-lilac"><div class="stat-top"><span>Estimated value</span><span class="stat-icon">$</span></div><strong id="totalValue">$0</strong><small>Current inventory value</small><div class="stat-decoration">✳</div></article>
+        </div>
+
+        <div class="hero-grid">
+          <article class="hero-card hero-main">
+            <div class="hero-copy"><span class="hero-label">A FRESH START</span><h2>Eat fresh.<br>Waste less.</h2><p>A little planning goes a long way. Check your pantry and make the most of what you have.</p><button class="light-button" data-go="pantry">Explore pantry ↗</button></div>
+            <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=700&q=85" alt="Fresh vegetables in a bowl">
+            <span class="hero-orbit"></span>
+          </article>
+          <article class="hero-card hero-tip">
+            <div><span class="hero-label">TODAY'S KITCHEN TIP</span><h3>Keep your greens fresh for longer.</h3><p>Store leafy vegetables in a breathable bag with a paper towel to absorb extra moisture.</p><button class="text-button" data-go="insights">More kitchen tips ↗</button></div>
+            <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=400&q=85" alt="Fresh green vegetables">
+          </article>
+        </div>
+
+        <div class="section-heading"><div><span class="eyebrow">YOUR COLLECTION</span><h2>Popular items</h2></div><button class="text-button" data-go="pantry">View all items ↗</button></div>
+        <div class="product-grid" id="popularItems"></div>
+
+        <div class="bottom-grid">
+          <article class="panel">
+            <div class="panel-heading"><div><span class="eyebrow">KEEP AN EYE ON</span><h3>Expiring soon</h3></div><button class="text-button" data-go="expiry">See all ↗</button></div>
+            <div id="overviewExpiry" class="compact-list"></div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading"><div><span class="eyebrow">YOUR KITCHEN</span><h3>Category breakdown</h3></div></div>
+            <canvas id="categoryChart" height="180"></canvas>
+          </article>
+        </div>
+      </section>
+
+      <section id="page-pantry" class="page">
+        <div class="page-heading"><div><span class="eyebrow">YOUR FOOD COLLECTION</span><h1>My Pantry</h1><p>Everything you have, all in one place.</p></div><button class="primary-button" id="pantryAddBtn">＋ Add item</button></div>
+        <div class="toolbar"><div class="filter-search">⌕ <input id="pantrySearch" placeholder="Search items..."></div><select id="categoryFilter"><option value="">All categories</option><option>Fruits & Vegetables</option><option>Dairy</option><option>Meat & Fish</option><option>Bakery</option><option>Beverages</option><option>Other</option></select><select id="locationFilter"><option value="">All locations</option><option>Pantry</option><option>Fridge</option><option>Freezer</option></select></div>
+        <div class="inventory-summary" id="inventorySummary"></div>
+        <div class="inventory-grid" id="inventoryGrid"></div>
+      </section>
+
+      <section id="page-expiry" class="page">
+        <div class="page-heading"><div><span class="eyebrow">FRESHNESS FIRST</span><h1>Expiry Radar <span>⏱</span></h1><p>Use your food before it goes to waste.</p></div></div>
+        <div class="expiry-banner"><span>🥬</span><div><strong>Make freshness a priority.</strong><p>Items are ordered by their expiry dates. Always check the actual condition of your food.</p></div></div>
+        <div class="expiry-columns"><div class="panel"><div class="panel-heading"><h3>Needs attention</h3><span class="soft-badge danger">Urgent</span></div><div id="urgentExpiry" class="compact-list"></div></div><div class="panel"><div class="panel-heading"><h3>Coming up</h3><span class="soft-badge warning">Soon</span></div><div id="upcomingExpiry" class="compact-list"></div></div></div>
+      </section>
+
+      <section id="page-shopping" class="page">
+        <div class="page-heading"><div><span class="eyebrow">PLAN YOUR NEXT SHOP</span><h1>Shopping List</h1><p>Keep track of what your kitchen needs.</p></div></div>
+        <div class="shopping-entry panel"><input id="shoppingInput" placeholder="Add an item to your shopping list..."><button class="primary-button" id="shoppingAddBtn">＋ Add</button></div>
+        <div class="panel shopping-panel"><div class="panel-heading"><h3>Your shopping list</h3><span class="soft-badge" id="shoppingProgress">0 items</span></div><div id="shoppingItems" class="shopping-items"></div><div class="shopping-footer"><button class="text-button" id="clearBought">Clear completed items</button></div></div>
+      </section>
+
+      <section id="page-analytics" class="page">
+        <div class="page-heading"><div><span class="eyebrow">MAKE EVERY ITEM COUNT</span><h1>Waste Analytics</h1><p>Understand your food habits and reduce waste.</p></div></div>
+        <div class="stats-grid analytics-stats"><article class="stat-card stat-green"><div class="stat-top"><span>Items tracked</span><span>◫</span></div><strong id="analyticsItems">0</strong><small>Currently in inventory</small></article><article class="stat-card stat-peach"><div class="stat-top"><span>Items wasted</span><span>↘</span></div><strong id="wastedItems">0</strong><small>Recorded by you</small></article><article class="stat-card stat-blue"><div class="stat-top"><span>Waste value</span><span>$</span></div><strong id="wasteValue">$0</strong><small>Estimated recorded value</small></article></div>
+        <div class="analytics-grid"><div class="panel"><div class="panel-heading"><h3>Inventory by category</h3></div><canvas id="analyticsChart" height="250"></canvas></div><div class="panel"><div class="panel-heading"><h3>Food waste tracker</h3></div><p class="muted">Record food that you had to throw away. This helps you understand and improve your kitchen habits.</p><button class="primary-button" id="recordWasteBtn">＋ Record food waste</button><div id="wasteHistory" class="compact-list"></div></div></div>
+      </section>
+
+      <section id="page-insights" class="page">
+        <div class="page-heading"><div><span class="eyebrow">A SMARTER WAY TO STORE FOOD</span><h1>Smart Insights <span>✧</span></h1><p>Small insights to make your kitchen more efficient.</p></div></div>
+        <div class="insights-grid" id="insightsGrid"></div>
+        <div class="panel kitchen-tips"><div class="panel-heading"><h3>Freshness guide</h3><span>🌱</span></div><div class="tips-grid"><div><span>🥬</span><strong>Leafy greens</strong><p>Keep dry in a breathable container in the fridge.</p></div><div><span>🍎</span><strong>Apples</strong><p>Store separately from sensitive produce when possible.</p></div><div><span>🥛</span><strong>Dairy</strong><p>Keep refrigerated and follow package instructions.</p></div><div><span>🍞</span><strong>Bread</strong><p>Freeze extra portions if you cannot use them soon.</p></div></div></div>
+      </section>
+
+      <footer class="app-footer"><span>✿ freshly.</span><span>Make every ingredient count.</span><span>Smart Pantry Manager · 2026</span></footer>
+    </section>
+  </div>
+</main>
+
+<div class="modal-backdrop" id="itemModal">
+  <form class="modal" id="itemForm">
+    <div class="modal-heading"><div><span class="eyebrow">YOUR KITCHEN COLLECTION</span><h2 id="modalTitle">Add pantry item</h2></div><button type="button" class="close-button" data-close>×</button></div>
+    <input type="hidden" id="itemId">
+    <label>Item name<input id="itemName" maxlength="60" placeholder="e.g. Fresh apples" required></label>
+    <div class="form-row"><label>Category<select id="itemCategory" required><option>Fruits & Vegetables</option><option>Dairy</option><option>Meat & Fish</option><option>Bakery</option><option>Beverages</option><option>Other</option></select></label><label>Quantity<input id="itemQuantity" type="number" min="0.01" max="99999" step="0.01" value="1" required></label></div>
+    <div class="form-row"><label>Unit<select id="itemUnit"><option>pcs</option><option>kg</option><option>g</option><option>L</option><option>ml</option><option>pack</option><option>box</option></select></label><label>Storage<select id="itemLocation"><option>Pantry</option><option>Fridge</option><option>Freezer</option></select></label></div>
+    <div class="form-row"><label>Expiry date<input id="itemExpiry" type="date"></label><label>Price per unit ($)<input id="itemPrice" type="number" min="0" max="999999" step="0.01" value="0"></label></div>
+    <div class="modal-actions"><button type="button" class="secondary-button" data-close>Cancel</button><button class="primary-button" type="submit">Save item</button></div>
+  </form>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="js/app.js"></script>
+</body>
+</html>
