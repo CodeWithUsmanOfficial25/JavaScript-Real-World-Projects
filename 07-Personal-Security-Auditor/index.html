@@ -1,0 +1,103 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080a10">
+<meta name="description" content="Personal Security Auditor - Your private digital security workspace.">
+<title>Sentinel — Personal Security Auditor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="ambient"></div>
+<div class="network" aria-hidden="true"></div>
+
+<header class="topbar">
+<a class="brand" href="#" data-page="overview"><span class="brand-icon">⬡</span><span>SENTINEL<small>PERSONAL SECURITY</small></span></a>
+<nav id="navigation">
+<button class="nav-link active" data-page="overview">Overview</button>
+<button class="nav-link" data-page="password">Password Lab</button>
+<button class="nav-link" data-page="reuse">Reuse Check</button>
+<button class="nav-link" data-page="checklist">Checklist</button>
+<button class="nav-link" data-page="risks">Risk Center</button>
+<button class="nav-link" data-page="reports">Reports</button>
+</nav>
+<div class="top-status"><span class="pulse"></span> SYSTEM ACTIVE</div>
+<button class="menu-toggle" id="menuToggle">☰</button>
+</header>
+
+<main class="container">
+<section class="page active" id="overview">
+<div class="hero">
+<div class="hero-copy">
+<div class="eyebrow"><span class="live-dot"></span> YOUR DIGITAL DEFENSE CENTER</div>
+<h1>Own your digital<br><span class="gradient-text">security.</span></h1>
+<p>A smarter way to understand your digital security, identify weak spots and build safer habits.</p>
+<div class="hero-actions"><button class="btn primary" data-go="password">Analyze Password <span>↗</span></button><button class="btn secondary" data-go="checklist">Security Checklist</button></div>
+<div class="hero-meta"><span>◈ PRIVATE BY DESIGN</span><span>◉ LOCAL ANALYSIS</span></div>
+</div>
+<div class="shield-stage">
+<div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+<div class="shield"><div class="shield-inner">⬡<small>PROTECTED</small></div></div>
+<div class="scan-line"></div>
+<div class="float-tag tag-one">✦ ENCRYPTION AWARENESS</div>
+<div class="float-tag tag-two">● LOCAL PRIVACY</div>
+<div class="float-tag tag-three">↗ SECURITY FIRST</div>
+</div>
+</div>
+<div class="section-heading"><div><span class="eyebrow">SECURITY SNAPSHOT</span><h2>Your security overview</h2></div><span class="muted">Personal workspace</span></div>
+<div class="stats-grid">
+<div class="stat-card"><span class="stat-icon red">◈</span><span class="stat-label">Security score</span><strong id="score">72<small>/100</small></strong><div class="progress"><i id="scoreBar" style="width:72%"></i></div><small class="muted">Illustrative starting score</small></div>
+<div class="stat-card"><span class="stat-icon blue">⌑</span><span class="stat-label">Checklist progress</span><strong id="completed">0<small>/6</small></strong><div class="progress blue-progress"><i id="checkBar" style="width:0%"></i></div><small class="muted">Completed security practices</small></div>
+<div class="stat-card"><span class="stat-icon orange">⚠</span><span class="stat-label">Security reminders</span><strong id="reminders">3</strong><small class="muted">Suggested areas to review</small></div>
+</div>
+<div class="content-grid">
+<div class="panel"><div class="panel-heading"><div><span class="eyebrow">RECOMMENDED</span><h3>Strengthen your defenses</h3></div><span class="panel-symbol">✦</span></div>
+<div class="recommendation"><span class="rec-icon red">01</span><div><strong>Review password strength</strong><p>Check whether your passwords follow strong security practices.</p></div><button data-go="password">→</button></div>
+<div class="recommendation"><span class="rec-icon blue">02</span><div><strong>Enable two-factor authentication</strong><p>Add another layer of protection to important accounts.</p></div><button data-go="checklist">→</button></div>
+<div class="recommendation"><span class="rec-icon orange">03</span><div><strong>Review account recovery</strong><p>Make sure your recovery methods are up to date.</p></div><button data-go="risks">→</button></div>
+</div>
+<div class="panel visual-panel"><span class="eyebrow">DEFENSE INTELLIGENCE</span><h3>Security is a habit.</h3><p>Small improvements in your daily digital habits can make a meaningful difference.</p><div class="visual-art"><div class="art-circle">⬡</div><div class="art-lines"></div><span>STAY AWARE. STAY SECURE.</span></div></div>
+</div>
+</section>
+
+<section class="page" id="password">
+<div class="page-heading"><span class="eyebrow">01 / PASSWORD INTELLIGENCE</span><h1>Password <span class="gradient-text">Lab.</span></h1><p>Evaluate password strength locally without sending credentials anywhere.</p></div>
+<div class="content-grid lab-grid">
+<div class="panel"><span class="eyebrow">STRENGTH ANALYZER</span><h3>Test your password</h3><label for="passwordInput">Enter a sample password</label><div class="input-wrap"><input id="passwordInput" type="password" autocomplete="off" placeholder="Enter a password to analyze"><button id="togglePassword" type="button">◉</button></div><p class="privacy-note">◈ Your input stays in memory and is never saved or transmitted.</p><div class="strength-result"><div class="strength-top"><span>Strength assessment</span><strong id="strengthText">NOT TESTED</strong></div><div class="strength-bars"><i></i><i></i><i></i><i></i></div><p id="strengthMessage">Enter a password to begin analysis.</p></div><div class="analysis-list" id="analysisList"><div>○ Length of at least 12 characters</div><div>○ Uppercase and lowercase letters</div><div>○ Numbers included</div><div>○ Special characters included</div><div>○ Avoids common patterns</div></div></div>
+<div class="panel"><span class="eyebrow">SECURITY GUIDANCE</span><h3>Build stronger passwords</h3><div class="tip"><span>01</span><div><strong>Go longer</strong><p>Prefer long, unique passphrases.</p></div></div><div class="tip"><span>02</span><div><strong>Stay unique</strong><p>Use a different password for every account.</p></div></div><div class="tip"><span>03</span><div><strong>Use a password manager</strong><p>Generate and store credentials in a trusted manager.</p></div></div><div class="tip"><span>04</span><div><strong>Enable MFA</strong><p>Use multi-factor authentication wherever possible.</p></div></div></div>
+</div>
+</section>
+
+<section class="page" id="reuse">
+<div class="page-heading"><span class="eyebrow">02 / CREDENTIAL HYGIENE</span><h1>Password <span class="gradient-text">Reuse Check.</span></h1><p>Compare sample passwords locally to identify duplicate entries.</p></div>
+<div class="panel narrow"><span class="eyebrow">LOCAL COMPARISON</span><h3>Check for repeated passwords</h3><p class="muted">Enter sample credentials below. These are only compared in memory and never stored.</p><div id="reuseInputs"><div class="input-wrap reuse-row"><input type="password" autocomplete="off" placeholder="Sample password 1"><button class="remove-row" type="button">×</button></div><div class="input-wrap reuse-row"><input type="password" autocomplete="off" placeholder="Sample password 2"><button class="remove-row" type="button">×</button></div></div><div class="inline-actions"><button class="btn secondary" id="addPassword">+ Add another</button><button class="btn primary" id="checkReuse">Compare passwords</button></div><div id="reuseResult" class="result-box">Waiting for comparison.</div><p class="privacy-note">Never paste your actual sensitive passwords into an untrusted website.</p></div>
+</section>
+
+<section class="page" id="checklist">
+<div class="page-heading"><span class="eyebrow">03 / SECURITY HABITS</span><h1>Defense <span class="gradient-text">Checklist.</span></h1><p>Track the security practices you have completed.</p></div>
+<div class="panel narrow"><div class="panel-heading"><div><span class="eyebrow">PERSONAL ACTION PLAN</span><h3>Build safer digital habits</h3></div><strong id="listProgress">0 / 6</strong></div><div class="check-items" id="checkItems"></div><div class="progress"><i id="listBar" style="width:0%"></i></div><p class="privacy-note">Your checklist progress is stored locally on this device.</p></div>
+</section>
+
+<section class="page" id="risks">
+<div class="page-heading"><span class="eyebrow">04 / RISK INTELLIGENCE</span><h1>Risk <span class="gradient-text">Center.</span></h1><p>Understand common digital security weaknesses and how to reduce them.</p></div>
+<div class="risk-grid">
+<div class="risk-card high"><span>01 / HIGH PRIORITY</span><h3>Password reuse</h3><p>Using one password across multiple services increases exposure if an account is compromised.</p><button data-go="reuse">Review →</button></div>
+<div class="risk-card medium"><span>02 / IMPORTANT</span><h3>Missing MFA</h3><p>Accounts without multi-factor authentication have fewer layers of defense.</p><button data-go="checklist">Review →</button></div>
+<div class="risk-card medium"><span>03 / IMPORTANT</span><h3>Outdated software</h3><p>Unpatched applications may contain known security vulnerabilities.</p><button data-go="checklist">Review →</button></div>
+<div class="risk-card low"><span>04 / AWARENESS</span><h3>Phishing exposure</h3><p>Unexpected messages and suspicious links can lead to credential theft.</p><button data-go="checklist">Review →</button></div>
+</div>
+<div class="panel disclaimer"><strong>Important limitation</strong><p>These are educational risk categories, not a scan of your devices, accounts, network or actual breach exposure. No real-world vulnerability detection is performed.</p></div>
+</section>
+
+<section class="page" id="reports">
+<div class="page-heading"><span class="eyebrow">05 / SECURITY INSIGHTS</span><h1>Security <span class="gradient-text">Reports.</span></h1><p>A summary of your local security checklist and workspace.</p></div>
+<div class="panel narrow"><span class="eyebrow">PERSONAL SUMMARY</span><h3>Your security snapshot</h3><div id="reportContent"></div><div class="inline-actions"><button class="btn primary" id="downloadReport">Download report ↗</button><button class="btn secondary" id="printReport">Print</button></div><p class="privacy-note">Report contains checklist progress only, never passwords.</p></div>
+</section>
+<footer><span>⬡ SENTINEL / PERSONAL SECURITY AUDITOR</span><span>LOCAL-FIRST · PRIVACY-AWARE · EDUCATIONAL</span></footer>
+</main>
+<script src="js/app.js"></script>
+</body>
+</html>
