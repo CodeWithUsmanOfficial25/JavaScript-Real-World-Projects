@@ -1,0 +1,107 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b2b">
+  <meta name="description" content="CampusSphere — a connected digital campus experience for students and university teams.">
+  <title>CampusSphere — Your campus, connected</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="curtain curtain-left"></div>
+  <div class="curtain curtain-right"></div>
+  <div class="intro" id="intro">
+    <div class="intro-top"><span class="brand-mark">C</span><span>CAMPUS<span class="brand-light">SPHERE</span></span><span class="intro-edition">DIGITAL CAMPUS · 2026</span></div>
+    <div class="intro-copy">
+      <p class="eyebrow">A NEW WAY TO EXPERIENCE UNIVERSITY</p>
+      <h1>Your campus.<br><em>Your next chapter.</em></h1>
+      <p class="intro-sub">One connected place for everything that moves you forward.</p>
+      <button class="intro-enter" id="enterCampus">Enter Campus <span>↗</span></button>
+    </div>
+    <div class="intro-mascot" aria-hidden="true">
+      <div class="mascot-glow"></div>
+      <div class="mascot-orbit orbit-one">✦</div>
+      <div class="mascot-orbit orbit-two">✧</div>
+      <div class="mascot-float float-book">📚</div>
+      <div class="mascot-float float-cap">🎓</div>
+      <div class="mascot-float float-star">✦</div>
+      <img src="assets/images/campus-mascot.png" alt="">
+      <span class="mascot-caption">YOUR CAMPUS COMPANION</span>
+    </div>
+    <div class="intro-bottom"><span>LEARN · CONNECT · GROW</span><span>SCROLL TO EXPLORE&nbsp; ↓</span></div>
+  </div>
+
+  <div class="app-shell" id="appShell" aria-hidden="true">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="CampusSphere home"><span class="brand-mark">C</span><span>CAMPUS<span class="brand-light">SPHERE</span></span></a>
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <button class="nav-link active" data-page="overview">Overview</button>
+        <button class="nav-link" data-page="academics">Academics</button>
+        <button class="nav-link" data-page="campus">Campus life</button>
+        <button class="nav-link" data-page="resources">Resources</button>
+      </nav>
+      <div class="top-actions">
+        <button class="icon-button" id="notificationButton" aria-label="Notifications">♧<i></i></button>
+        <button class="role-switch" id="roleSwitch"><span class="role-dot"></span><span id="roleLabel">Student portal</span><span>⌄</span></button>
+        <button class="avatar" id="profileButton" aria-label="Profile">UE</button>
+      </div>
+      <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+    </header>
+
+    <main>
+      <section class="page active-page" id="page-overview">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="live-dot"></span> YOUR DIGITAL CAMPUS</p>
+            <h2 id="welcomeTitle">Make today<br><em>count.</em></h2>
+            <p id="welcomeText">Good to see you, Usman. Your campus life, all in one place.</p>
+            <div class="hero-actions"><button class="button button-dark" data-page="academics">Explore academics <span>↗</span></button><button class="text-button" data-page="campus">Discover campus life <span>→</span></button></div>
+          </div>
+          <div class="hero-photo">
+            <img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1400&q=85" alt="University campus architecture">
+            <div class="photo-caption"><span>01 / THE CAMPUS</span><strong>Where possibilities<br>take shape.</strong></div>
+            <span class="photo-orbit">EST. FOR WHAT'S NEXT</span>
+          </div>
+        </div>
+
+        <div class="section-heading"><div><p class="eyebrow">YOUR SPACE</p><h3>Everything in <em>reach.</em></h3></div><span class="section-note">A connected campus experience</span></div>
+        <div class="quick-grid">
+          <button class="quick-card quick-academic" data-page="academics"><span class="quick-index">01 / LEARN</span><span class="quick-icon">↗</span><h4>Academic<br>life</h4><p>Courses, attendance, exams and assignments.</p><span class="card-link">Explore academics →</span></button>
+          <button class="quick-card quick-community" data-page="campus"><span class="quick-index">02 / CONNECT</span><span class="quick-icon">✳</span><h4>Campus<br>community</h4><p>Events, announcements and student life.</p><span class="card-link">Find your people →</span></button>
+          <button class="quick-card quick-resources" data-page="resources"><span class="quick-index">03 / DISCOVER</span><span class="quick-icon">⌘</span><h4>Student<br>resources</h4><p>Library, documents and fee information.</p><span class="card-link">Open resources →</span></button>
+        </div>
+
+        <div class="lower-grid">
+          <section class="notice-panel"><div class="panel-heading"><div><p class="eyebrow">CAMPUS BULLETIN</p><h3>Latest <em>updates.</em></h3></div><button class="subtle-link" data-page="campus">All notices ↗</button></div><div id="noticeList" class="notice-list"></div></section>
+          <section class="quote-panel"><span class="quote-mark">“</span><p>Education is not preparation for life; education is life itself.</p><span>JOHN DEWEY</span><div class="quote-decoration">CAMPUS<br>SPHERE</div></section>
+        </div>
+      </section>
+
+      <section class="page" id="page-academics">
+        <div class="page-intro"><span class="page-mascot" aria-hidden="true"><img src="assets/images/campus-mascot.png" alt=""></span><p class="eyebrow">THE LEARNING JOURNEY</p><h2>Academic <em>life.</em></h2><p>Everything you need to navigate your academic experience.</p></div>
+        <div class="module-grid" id="academicModules"></div>
+      </section>
+      <section class="page" id="page-campus">
+        <div class="page-intro"><span class="page-mascot" aria-hidden="true"><img src="assets/images/campus-mascot.png" alt=""></span><p class="eyebrow">BEYOND THE CLASSROOM</p><h2>Campus <em>life.</em></h2><p>Find your community, stay informed and make the most of campus.</p></div>
+        <div class="event-layout"><div class="event-feature"><img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1200&q=85" alt="Students collaborating at a campus event"><div><span class="eyebrow">CAMPUS HIGHLIGHT</span><h3>Ideas grow<br><em>together.</em></h3><p>Discover workshops, societies and experiences happening around campus.</p></div></div><div class="event-list" id="eventList"></div></div>
+      </section>
+      <section class="page" id="page-resources">
+        <div class="page-intro"><span class="page-mascot" aria-hidden="true"><img src="assets/images/campus-mascot.png" alt=""></span><p class="eyebrow">YOUR CAMPUS TOOLKIT</p><h2>Student <em>resources.</em></h2><p>Useful services and information, brought together.</p></div>
+        <div class="resource-grid" id="resourceModules"></div>
+      </section>
+    </main>
+    <footer><span>© 2026 CAMPUSSPHERE</span><span>BUILT FOR THE NEXT GENERATION</span><span>LEARN · CONNECT · GROW</span></footer>
+  </div>
+
+  <dialog class="detail-dialog" id="detailDialog"><button class="dialog-close" id="dialogClose" aria-label="Close">×</button><p class="eyebrow" id="dialogEyebrow">CAMPUSSPHERE</p><h2 id="dialogTitle">Module</h2><p id="dialogDescription"></p><div id="dialogContent"></div></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
+
+
