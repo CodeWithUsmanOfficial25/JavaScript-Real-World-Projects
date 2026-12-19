@@ -1,0 +1,101 @@
+.print-area {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  body > *:not(.print-area) {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff;
+    color: #111111;
+    font-family: var(--font-studio-body);
+    font-size: 11pt;
+  }
+
+  .print-area {
+    display: block;
+  }
+
+  .print-area h1 {
+    font-family: var(--font-studio-display);
+    font-size: 26pt;
+    font-weight: 400;
+  }
+
+  .print-meta {
+    margin-bottom: 14pt;
+    color: #555555;
+  }
+
+  .print-scene {
+    margin-top: 16pt;
+  }
+
+  .print-scene h2 {
+    padding-bottom: 4pt;
+    border-bottom: 1px solid #999999;
+    font-size: 13pt;
+    break-after: avoid;
+  }
+
+  .print-frames {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10pt;
+    margin-top: 10pt;
+  }
+
+  .print-frame {
+    break-inside: avoid;
+  }
+
+  .print-thumb {
+    display: grid;
+    place-items: center;
+    aspect-ratio: var(--frame-ratio, 16 / 9);
+    overflow: hidden;
+    border: 1px solid #999999;
+    background: #eeeeee;
+    color: #888888;
+    font-size: 16pt;
+  }
+
+  .print-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .print-frame figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: 2pt;
+    padding-top: 4pt;
+    font-size: 9pt;
+  }
+
+  .print-frame figcaption span {
+    color: #555555;
+  }
+
+  .print-frame figcaption p {
+    margin-top: 2pt;
+  }
+
+  .print-script {
+    margin-top: 18pt;
+    break-before: page;
+  }
+
+  .print-script pre {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 10pt;
+    white-space: pre-wrap;
+  }
+}
