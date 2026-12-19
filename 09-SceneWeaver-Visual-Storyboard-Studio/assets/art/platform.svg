@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#2a0e08"/>
+    <stop offset="0.5" stop-color="#d9490f"/>
+    <stop offset="1" stop-color="#ffb27a"/>
+  </linearGradient>
+  <radialGradient id="sun">
+    <stop offset="0" stop-color="#fff1e4" stop-opacity="1"/>
+    <stop offset="1" stop-color="#fff1e4" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#2a130c"/>
+    <stop offset="1" stop-color="#0c0605"/>
+  </linearGradient>
+  <radialGradient id="vig" cx="0.5" cy="0.5" r="0.75">
+    <stop offset="0.55" stop-color="#000" stop-opacity="0"/>
+    <stop offset="1" stop-color="#000" stop-opacity="0.65"/>
+  </radialGradient>
+</defs>
+<rect width="800" height="450" fill="url(#sky)"/>
+<circle cx="400" cy="250" r="190" fill="url(#sun)"/>
+<circle cx="400" cy="250" r="46" fill="#fff1e4"/>
+<rect y="260" width="800" height="190" fill="url(#floor)"/>
+<path d="M0 450 L370 262 M800 450 L430 262" stroke="#ffb27a"
+  stroke-opacity="0.35" stroke-width="3"/>
+<path d="M120 450 L385 262 M680 450 L415 262" stroke="#ff6a2b"
+  stroke-opacity="0.3" stroke-width="2"/>
+<g fill="#0c0605">
+  <rect x="150" y="150" width="8" height="120"/>
+  <rect x="640" y="150" width="8" height="120"/>
+  <rect x="140" y="144" width="28" height="8" rx="4"/>
+  <rect x="630" y="144" width="28" height="8" rx="4"/>
+</g>
+<g fill="#0c0605">
+  <circle cx="400.0" cy="211.6" r="12.8"/>
+  <rect x="382.4" y="227.6" width="35.2" height="60.8" rx="11.2"/>
+  <rect x="385.6" y="285.2" width="11.2" height="44.8"/>
+  <rect x="403.2" y="285.2" width="11.2" height="44.8"/>
+</g>
+<rect width="800" height="450" fill="url(#vig)"/>
+</svg>

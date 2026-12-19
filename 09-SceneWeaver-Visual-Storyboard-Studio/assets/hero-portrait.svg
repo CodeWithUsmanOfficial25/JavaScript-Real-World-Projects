@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 900"
+  preserveAspectRatio="xMaxYMax slice">
+<defs>
+  <linearGradient id="skin" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#ffa86a"/>
+    <stop offset="0.35" stop-color="#c2491c"/>
+    <stop offset="0.75" stop-color="#1a0805"/>
+  </linearGradient>
+  <linearGradient id="scarf" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#ff4a2b"/>
+    <stop offset="1" stop-color="#5a1008"/>
+  </linearGradient>
+  <linearGradient id="coat" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#1b0a06"/>
+    <stop offset="1" stop-color="#080302"/>
+  </linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#ff8a4c"/>
+    <stop offset="0.25" stop-color="#ff8a4c" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<path d="M120 900 L190 640 Q230 540 380 510 L520 500 L700 540
+  Q800 580 800 700 V900 Z" fill="url(#coat)"/>
+<path d="M370 520 L450 490 L540 640 L470 760 L400 640 Z" fill="url(#scarf)"/>
+<path d="M420 250 L408 278 L414 302 L370 348 L394 364 L386 380 L394 390
+  L390 404 L400 432 L440 464 L468 504 L610 500 L640 300 L600 220 Z"
+  fill="url(#skin)"/>
+<path d="M455 330 Q470 322 500 330" fill="none" stroke="#1a0805"
+  stroke-width="5" stroke-linecap="round"/>
+<path d="M452 338 Q462 332 476 338" fill="none" stroke="#ffcfae"
+  stroke-opacity="0.8" stroke-width="3" stroke-linecap="round"/>
+<path d="M340 250 Q330 262 372 262 L690 300 Q740 306 735 288
+  Q700 270 640 250 L610 100 Q600 40 500 36 Q410 36 395 110 Z"
+  fill="#0a0403"/>
+<path d="M395 110 Q410 40 500 36" fill="none" stroke="url(#rim)"
+  stroke-width="5"/>
+<path d="M340 250 Q330 262 372 262" fill="none" stroke="#ff8a4c"
+  stroke-opacity="0.7" stroke-width="4"/>
+<path d="M395 120 L640 130 L640 180 L398 172 Z" fill="#1d0b07"/>
+</svg>

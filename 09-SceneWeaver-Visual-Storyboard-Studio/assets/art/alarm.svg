@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#3a1a12"/>
+    <stop offset="1" stop-color="#120b09"/>
+  </linearGradient>
+  <radialGradient id="red">
+    <stop offset="0" stop-color="#ff4a2b" stop-opacity="0.55"/>
+    <stop offset="1" stop-color="#ff4a2b" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="vig" cx="0.5" cy="0.5" r="0.75">
+    <stop offset="0.55" stop-color="#000" stop-opacity="0"/>
+    <stop offset="1" stop-color="#000" stop-opacity="0.65"/>
+  </radialGradient>
+</defs>
+<rect width="800" height="450" fill="url(#bg)"/>
+<circle cx="400" cy="240" r="230" fill="url(#red)"/>
+<circle cx="310" cy="110" r="42" fill="#c2a999"/>
+<circle cx="490" cy="110" r="42" fill="#c2a999"/>
+<circle cx="400" cy="250" r="140" fill="#e9dccf"/>
+<circle cx="400" cy="250" r="118" fill="#120b09"/>
+<text x="400" y="272" text-anchor="middle" font-family="monospace"
+  font-size="70" font-weight="700" fill="#ff4a2b">6:00</text>
+<rect x="250" y="380" width="30" height="46" rx="6" transform="rotate(-18 265 400)"
+  fill="#c2a999"/>
+<rect x="520" y="380" width="30" height="46" rx="6" transform="rotate(18 535 400)"
+  fill="#c2a999"/>
+<ellipse cx="400" cy="140" rx="64" ry="26" fill="#e2a27a"/>
+
+<rect width="800" height="450" fill="url(#vig)"/>
+</svg>

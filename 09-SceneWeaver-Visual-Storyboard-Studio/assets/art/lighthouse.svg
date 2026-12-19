@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#1a0d09"/>
+    <stop offset="0.45" stop-color="#d9490f"/>
+    <stop offset="1" stop-color="#ffcfae"/>
+  </linearGradient>
+  <radialGradient id="sun">
+    <stop offset="0" stop-color="#fff1e4" stop-opacity="1"/>
+    <stop offset="1" stop-color="#fff1e4" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#7a2a12"/>
+    <stop offset="1" stop-color="#0c0605"/>
+  </linearGradient>
+  <radialGradient id="vig" cx="0.5" cy="0.5" r="0.75">
+    <stop offset="0.55" stop-color="#000" stop-opacity="0"/>
+    <stop offset="1" stop-color="#000" stop-opacity="0.65"/>
+  </radialGradient>
+</defs>
+<rect width="800" height="450" fill="url(#sky)"/>
+<circle cx="470" cy="270" r="170" fill="url(#sun)"/>
+<circle cx="470" cy="270" r="40" fill="#fff1e4"/>
+<rect y="290" width="800" height="160" fill="url(#sea)"/>
+<g stroke="#ffcfae" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round">
+  <path d="M420 310 H520 M440 330 H500 M455 350 H485"/>
+</g>
+<path d="M300 400 L330 120 H370 L400 400 Z" fill="#0c0605"/>
+<rect x="322" y="96" width="56" height="26" fill="#0c0605"/>
+<path d="M318 96 L350 68 L382 96 Z" fill="#0c0605"/>
+<path d="M326 200 H374 L378 240 H322 Z" fill="#ffcfae" fill-opacity="0.6"/>
+<path d="M0 400 H800 V450 H0 Z" fill="#0c0605"/>
+<g fill="#0c0605">
+  <circle cx="560.0" cy="306.4" r="11.2"/>
+  <rect x="544.6" y="320.4" width="30.8" height="53.2" rx="9.8"/>
+  <rect x="547.4" y="370.8" width="9.8" height="39.2"/>
+  <rect x="562.8" y="370.8" width="9.8" height="39.2"/>
+</g>
+<rect width="800" height="450" fill="url(#vig)"/>
+</svg>

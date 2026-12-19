@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#1a0d09"/>
+    <stop offset="1" stop-color="#4a2210"/>
+  </linearGradient>
+  <radialGradient id="lamp">
+    <stop offset="0" stop-color="#ffb27a" stop-opacity="0.55"/>
+    <stop offset="1" stop-color="#ffb27a" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="coffee" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#7a3a1a"/>
+    <stop offset="1" stop-color="#2a1208"/>
+  </linearGradient>
+  <radialGradient id="vig" cx="0.5" cy="0.5" r="0.75">
+    <stop offset="0.55" stop-color="#000" stop-opacity="0"/>
+    <stop offset="1" stop-color="#000" stop-opacity="0.65"/>
+  </radialGradient>
+</defs>
+<rect width="800" height="450" fill="url(#bg)"/>
+<circle cx="400" cy="300" r="260" fill="url(#lamp)"/>
+<path d="M340 90 H460 L440 40 H360 Z" fill="#c2a999" fill-opacity="0.5"/>
+<path d="M392 90 V285 H408 V90 Z" fill="url(#coffee)"/>
+<path d="M270 270 H530 L505 420 Q500 440 480 440 H320 Q300 440 295 420 Z"
+  fill="#fff1e4"/>
+<path d="M530 300 q60 0 55 45 q-5 40 -60 40" fill="none"
+  stroke="#fff1e4" stroke-width="22" stroke-linecap="round"/>
+<ellipse cx="400" cy="272" rx="126" ry="16" fill="url(#coffee)"/>
+<g fill="none" stroke="#ffe2c4" stroke-opacity="0.45" stroke-width="6"
+  stroke-linecap="round">
+  <path d="M340 240 q-24 -34 0 -64 q24 -30 0 -60"/>
+  <path d="M460 240 q24 -34 0 -64 q-24 -30 0 -60"/>
+</g>
+
+<rect width="800" height="450" fill="url(#vig)"/>
+</svg>
