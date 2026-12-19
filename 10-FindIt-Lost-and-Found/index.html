@@ -4,56 +4,141 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#eee4d4">
-  <meta name="description" content="FindIt helps people report lost belongings, share found items and reconnect people with what matters." />
-  <title>FindIt — Bring things back together</title>
+  <meta name="description" content="FindIt helps people report lost belongings, share found items and get them back to their owners.">
+  <title>FindIt — Lost & found for your community</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="welcome-page">
-  <header class="welcome-nav wrap">
-    <a class="wordmark" href="index.html"><span class="brand-symbol">f</span><span>find<span class="wordmark-light">it</span><small>LOST & FOUND, RECONNECTED</small></span></a>
-    <nav class="welcome-links"><a href="#how-it-works">How it works</a><a href="#community">Our community</a></nav>
-    <a class="nav-cta" href="app.html">Open FindIt <span>↗</span></a>
+<body>
+  <div class="notice">Demo build: listings are sample data. <a href="app.html?mode=found">Post a found item</a></div>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="logo" href="index.html"><span class="logo-mark" data-icon="pin"></span><span>Find<b>It</b></span></a>
+      <nav class="main-nav" id="main-nav" aria-label="Main">
+        <a href="#how">How it works</a>
+        <a href="#latest">Latest listings</a>
+        <a href="#safety">Safety</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-ghost btn-sm" href="app.html">Browse items</a>
+        <a class="btn btn-primary btn-sm" href="app.html?mode=lost">Report an item</a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" data-icon="menu"></button>
+    </div>
   </header>
 
   <main>
-    <section class="welcome-hero wrap">
-      <div class="welcome-copy">
-        <div class="eyebrow"><span class="eyebrow-line"></span> A LITTLE HELP GOES A LONG WAY</div>
-        <h1>Some things<br>are worth <em>finding.</em></h1>
-        <p class="hero-lede">A lost key. A favourite book. A bag full of memories. FindIt brings people together to return the things that matter.</p>
-        <div class="hero-buttons"><a class="button button-dark" href="app.html">Explore the community <span>↗</span></a><a class="text-link" href="#how-it-works">See how it works <span>↓</span></a></div>
-        <div class="hero-note"><span class="note-seal">✳</span><span><strong>Built around kindness.</strong><small>Every listing is a chance to help someone.</small></span></div>
-      </div>
-      <div class="hero-composition" aria-label="A collection of everyday belongings">
-        <div class="hero-photo hero-photo-main"><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=1100&q=85" alt="Canvas backpack resting on a warm neutral surface"><span class="photo-label">THE EVERYDAY THINGS</span></div>
-        <div class="hero-photo hero-photo-small"><img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=700&q=85" alt="Pair of eyeglasses on a desk"></div>
-        <div class="floating-note"><span class="floating-icon">✦</span><span><strong>Found nearby</strong><small>A small act. A big relief.</small></span></div>
-        <div class="hero-stamp">LOST<br><i>&</i><br>FOUND</div>
-      </div>
-      <div class="hero-bottomline"><span>01 / A MORE THOUGHTFUL WAY TO FIND</span><span>SCROLL TO DISCOVER ↓</span></div>
-    </section>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <h1>Lost something? Found something? Start here.</h1>
+          <p class="hero-lede">Search community reports, post what you lost or found, and arrange a safe handover.</p>
 
-    <section class="how-section" id="how-it-works">
-      <div class="wrap how-inner">
-        <div class="section-intro"><div class="eyebrow"><span class="eyebrow-line"></span> SIMPLE BY DESIGN</div><h2>One community.<br><em>Two sides</em> of a story.</h2><p>Whether something has gone missing or you've picked something up, there's a simple way to make the connection.</p></div>
-        <div class="how-cards">
-          <article class="how-card lost-card"><div class="how-card-top"><span>01 / LOST SOMETHING?</span><span class="round-arrow">↗</span></div><img src="https://images.unsplash.com/photo-1506629905607-d9b297d9e9d5?auto=format&fit=crop&w=900&q=80" alt="Personal belongings arranged on a table"><div><h3>Tell us what’s missing.</h3><p>Share a few details and let the community keep an eye out.</p><a href="app.html?mode=lost">Report a lost item <span>→</span></a></div></article>
-          <article class="how-card found-card"><div class="how-card-top"><span>02 / FOUND SOMETHING?</span><span class="round-arrow">↗</span></div><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80" alt="A wristwatch found and ready to be returned"><div><h3>Help it find its person.</h3><p>Post what you found and give its owner a way to reach you safely.</p><a href="app.html?mode=found">Share a found item <span>→</span></a></div></article>
+          <form class="search-card" action="app.html" method="get">
+            <label class="sc-field"><span data-icon="search"></span><input name="q" placeholder="Item, place or description" aria-label="Item, place or description"></label>
+            <label class="sc-field"><span data-icon="tag"></span>
+              <select name="type" aria-label="Report type"><option value="all">Lost &amp; found</option><option value="lost">Lost items</option><option value="found">Found items</option></select>
+            </label>
+            <button class="btn btn-primary" type="submit">Search</button>
+          </form>
+          <div class="quick-tags"><span>Popular:</span><a href="app.html?q=wallet">Wallet</a><a href="app.html?q=keys">Keys</a><a href="app.html?q=phone">Phone</a><a href="app.html?q=bag">Bags</a></div>
+
+          <div class="hero-stats">
+            <div><strong id="stat-total">20</strong><span>Active reports</span></div>
+            <div><strong id="stat-lost">10</strong><span>Lost items</span></div>
+            <div><strong id="stat-found">10</strong><span>Found items</span></div>
+          </div>
+        </div>
+
+        <div class="mosaic" aria-label="Examples of items posted on FindIt">
+          <figure><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=80" alt="Canvas backpack on a neutral surface"><figcaption><i class="dot lost"></i>Lost: Blue backpack</figcaption></figure>
+          <figure><img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=700&q=80" alt="Pair of eyeglasses on a desk"></figure>
+          <figure><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80" alt="Wristwatch on a table"><figcaption><i class="dot"></i>Found: Silver watch</figcaption></figure>
         </div>
       </div>
     </section>
 
-    <section class="community-section wrap" id="community">
-      <div class="community-image"><img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=1200&q=85" alt="Friends spending time together outdoors"><div class="image-caption">GOOD THINGS HAPPEN WHEN WE LOOK OUT FOR EACH OTHER.</div></div>
-      <div class="community-copy"><div class="eyebrow"><span class="eyebrow-line"></span> THE FINDIT PROMISE</div><h2>It’s not just<br>about <em>objects.</em></h2><p>It’s about the notes tucked inside a book, the keys that get you home, and the little things that carry a lot of meaning.</p><blockquote>“A community feels smaller when people look out for one another.”</blockquote><a class="button button-outline" href="app.html">Be part of it <span>↗</span></a></div>
+    <section class="section alt" id="how">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>How FindIt works</h2>
+          <p>Three steps from a missing item to a safe return.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><div class="ico" data-icon="edit"></div><h3>Post a report</h3><p>Describe the item, where it was lost or found, and add a photo. It takes about two minutes.</p></article>
+          <article class="step"><div class="ico" data-icon="search"></div><h3>Match it</h3><p>Search by item, place or category. Save the listings you want to keep an eye on.</p></article>
+          <article class="step"><div class="ico" data-icon="shield"></div><h3>Return it safely</h3><p>Confirm ownership with a private detail, then meet in a public place.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="latest">
+      <div class="wrap">
+        <div class="section-head row">
+          <div><h2>Latest listings</h2><p>Recent reports from around Sargodha.</p></div>
+          <a class="link-arrow" href="app.html">View all listings <span data-icon="arrow"></span></a>
+        </div>
+        <div class="items-grid" id="home-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="wrap cta-pair">
+        <article class="cta-card"><img src="https://images.unsplash.com/photo-1506629905607-d9b297d9e9d5?auto=format&fit=crop&w=900&q=80" alt="Personal belongings arranged on a table"><div><h3>I lost something</h3><p>Tell the community what to look for and where you last had it.</p><a class="btn btn-gold" href="app.html?mode=lost">Report a lost item</a></div></article>
+        <article class="cta-card"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80" alt="A wristwatch found and ready to be returned"><div><h3>I found something</h3><p>Post it so the owner can recognise it and reach you safely.</p><a class="btn btn-gold" href="app.html?mode=found">Post a found item</a></div></article>
+      </div>
+    </section>
+
+    <section class="section alt" id="safety">
+      <div class="wrap trust">
+        <div class="trust-photo"><img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=1100&q=80" alt="Friends spending time together outdoors"></div>
+        <div>
+          <h2>Built for safe returns</h2>
+          <p>A community works when people look out for each other. These habits keep it that way.</p>
+          <ul class="trust-list">
+            <li><span class="ico" data-icon="eyeoff"></span><div><h4>Private details stay private</h4><p>Listings never need ID numbers or home addresses.</p></div></li>
+            <li><span class="ico" data-icon="check"></span><div><h4>Verify ownership</h4><p>Ask for a detail that isn't shown in the listing.</p></div></li>
+            <li><span class="ico" data-icon="users"></span><div><h4>Meet in public</h4><p>Choose a busy, well-lit place for the handover.</p></div></li>
+            <li><span class="ico" data-icon="alert"></span><div><h4>Spot suspicious requests</h4><p>Never pay a fee or share a verification code.</p></div></li>
+          </ul>
+          <a class="link-arrow" style="margin-top:28px" href="app.html?view=guide">Read the safety guide <span data-icon="arrow"></span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="wrap">
+        <div class="section-head" style="margin-inline:auto;text-align:center"><h2>Frequently asked questions</h2></div>
+        <div class="faq">
+          <details><summary>Is FindIt free to use?<span data-icon="plus"></span></summary><p>Yes. Browsing, saving and posting reports are free in this demo.</p></details>
+          <details><summary>Where is my report stored?<span data-icon="plus"></span></summary><p>In this demo, reports and saved items stay in your own browser. No server or account is connected.</p></details>
+          <details><summary>What should I put in the description?<span data-icon="plus"></span></summary><p>Colour, brand, size and visible marks. Keep one identifying detail to yourself so you can verify the real owner.</p></details>
+          <details><summary>How do I get an item back?<span data-icon="plus"></span></summary><p>Contact the person who posted it, describe the hidden detail, and agree to meet in a public place.</p></details>
+          <details><summary>Can I add a photo?<span data-icon="plus"></span></summary><p>Yes, paste a public image link in the report form. Don't share photos that show private information.</p></details>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer class="welcome-footer wrap"><a class="wordmark" href="index.html"><span class="brand-symbol">f</span><span>find<span class="wordmark-light">it</span><small>LOST & FOUND, RECONNECTED</small></span></a><span>MADE FOR THE MOMENTS THAT MATTER.</span><a href="app.html">ENTER FINDIT ↗</a></footer>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div><a class="logo" href="index.html"><span class="logo-mark" data-icon="pin"></span><span>Find<b>It</b></span></a><p class="foot-about">A community lost and found board that helps belongings find their way back.</p></div>
+        <div><h4>Explore</h4><ul><li><a href="app.html">Browse items</a></li><li><a href="app.html?mode=lost">Report lost</a></li><li><a href="app.html?mode=found">Report found</a></li></ul></div>
+        <div><h4>Help</h4><ul><li><a href="#how">How it works</a></li><li><a href="#faq">FAQ</a></li><li><a href="app.html?view=guide">Safety guide</a></li></ul></div>
+        <div><h4>Account</h4><ul><li><a href="app.html?view=saved">Saved items</a></li></ul></div>
+      </div>
+      <div class="foot-bottom"><span>© 2026 FindIt. Frontend demo.</span><span>Sample listings are not real reports.</span></div>
+    </div>
+  </footer>
+
   <script src="js/photos.js"></script>
-  <script src="js/welcome.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/home.js"></script>
 </body>
 </html>
