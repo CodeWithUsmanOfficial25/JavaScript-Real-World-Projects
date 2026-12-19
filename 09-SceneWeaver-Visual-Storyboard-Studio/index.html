@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#120b09">
+  <meta name="description" content="SceneWeaver is a visual storyboard studio. Plan scenes, frames, camera moves and shot lists in your browser.">
+  <title>SceneWeaver | Visual storyboard studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&family=Italiana&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/welcome.css">
+  <link rel="stylesheet" href="css/studio.css">
+  <link rel="stylesheet" href="css/print.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div id="site">
+    <header class="site-nav" id="siteNav">
+      <a class="wordmark" href="#top" aria-label="SceneWeaver home">Scene<span>Weaver</span></a>
+      <nav class="site-menu" id="siteMenu" aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#workflow">How it works</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <button class="btn btn-primary btn-small nav-cta" type="button" data-open-studio>Open studio</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteMenu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="hero-card">
+          <div class="hero-film" aria-hidden="true"></div>
+          <img class="hero-portrait" data-photo="hero" data-width="1400" alt="">
+          <div class="hero-copy">
+            <h1>Stories planned in <em>light</em> and <em>shadow.</em></h1>
+            <p class="hero-text">
+              Plan every scene, frame every shot and share a clear shot list.
+              Works in your browser. No account needed.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary btn-large" type="button" data-open-studio>Open the studio</button>
+              <a class="btn btn-ghost btn-large" href="#workflow">How it works</a>
+            </div>
+          </div>
+          <p class="hero-word" aria-hidden="true">SceneWeaver</p>
+        </div>
+      </section>
+
+      <section class="features" id="features" aria-labelledby="featuresTitle">
+        <div class="section-head">
+          <h2 id="featuresTitle">Everything for your board.</h2>
+          <p>Four simple tools. Use one or use them all.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature">
+            <img data-photo="platform" alt="">
+            <div class="feature-text">
+              <h3>Scenes and frames</h3>
+              <p>Split your story into scenes. Add frames and drag them into order.</p>
+            </div>
+          </article>
+          <article class="feature">
+            <img data-photo="hand" alt="">
+            <div class="feature-text">
+              <h3>Camera notes</h3>
+              <p>Pick the shot type, camera move and length for every frame.</p>
+            </div>
+          </article>
+          <article class="feature">
+            <img data-photo="reading" alt="">
+            <div class="feature-text">
+              <h3>Script beside it</h3>
+              <p>Write your script, then turn any line into a new frame.</p>
+            </div>
+          </article>
+          <article class="feature">
+            <img data-photo="table" alt="">
+            <div class="feature-text">
+              <h3>Shot list and export</h3>
+              <p>Get a numbered shot list. Print it or download it as CSV or JSON.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="workflow" id="workflow" aria-labelledby="workflowTitle">
+        <div class="section-head">
+          <h2 id="workflowTitle">Three steps. That is all.</h2>
+        </div>
+        <ol class="workflow-steps">
+          <li><span>1</span><h3>Start</h3><p>Pick a sample story or a blank board.</p></li>
+          <li><span>2</span><h3>Build</h3><p>Add scenes and frames. Describe each shot.</p></li>
+          <li><span>3</span><h3>Share</h3><p>Print the board or send the shot list to your crew.</p></li>
+        </ol>
+      </section>
+
+      <section class="faq" id="faq" aria-labelledby="faqTitle">
+        <div class="section-head">
+          <h2 id="faqTitle">Quick answers.</h2>
+        </div>
+        <div class="faq-list">
+          <details><summary>Is my work uploaded anywhere?</summary><p>No. Projects stay in your browser on this device. There is no account or server.</p></details>
+          <details><summary>What if I clear my browser data?</summary><p>Your projects would be removed. Download a JSON backup from the Export tab to keep a safe copy.</p></details>
+          <details><summary>Does it work on a phone?</summary><p>Yes. On small screens the frame details open in a bottom sheet, and Move earlier and Move later buttons replace dragging.</p></details>
+        </div>
+      </section>
+
+      <section class="cta-band" aria-labelledby="ctaTitle">
+        <img class="cta-art" data-photo="lighthouse" alt="">
+        <div class="cta-copy">
+          <h2 id="ctaTitle">Ready to see your story?</h2>
+          <p>Open the studio with a sample project, or start from a blank board.</p>
+          <button class="btn btn-primary btn-large" type="button" data-open-studio>Open the studio</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="wordmark" href="#top">Scene<span>Weaver</span></a>
+      <p>Built for stories not yet told.</p>
+      <p class="footer-small">© 2026 SceneWeaver. Frontend preview.</p>
+    </footer>
+  </div>
+
+  <div id="studio" class="studio" hidden>
+    <header class="studio-header">
+      <a class="studio-logo" href="#top" aria-label="Back to home">Scene<span>Weaver</span></a>
+      <nav class="studio-tabs" id="studioTabs" role="tablist" aria-label="Studio sections">
+        <button class="tab" role="tab" type="button" data-tab="board" id="tab-board" aria-controls="panel-board">Storyboard</button>
+        <button class="tab" role="tab" type="button" data-tab="script" id="tab-script" aria-controls="panel-script">Script</button>
+        <button class="tab" role="tab" type="button" data-tab="shots" id="tab-shots" aria-controls="panel-shots">Shot list</button>
+        <button class="tab" role="tab" type="button" data-tab="export" id="tab-export" aria-controls="panel-export">Export</button>
+      </nav>
+      <div class="header-actions">
+        <span class="save-status" id="saveStatus" role="status">All changes saved</span>
+        <button class="icon-button" id="undoBtn" type="button" aria-label="Undo" title="Undo (Ctrl+Z)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>
+        </button>
+        <button class="icon-button" id="redoBtn" type="button" aria-label="Redo" title="Redo (Ctrl+Shift+Z)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg>
+        </button>
+        <button class="btn btn-ghost btn-small" id="projectsBtn" type="button">Projects</button>
+      </div>
+    </header>
+
+    <div class="project-bar">
+      <div class="project-field">
+        <label class="micro-label" for="projectTitle">Project</label>
+        <input id="projectTitle" class="project-title" maxlength="80" autocomplete="off">
+      </div>
+      <div class="project-field">
+        <label class="micro-label" for="aspectSelect">Frame ratio</label>
+        <select id="aspectSelect" class="field-select compact"></select>
+      </div>
+      <dl class="project-stats">
+        <div><dt>Scenes</dt><dd id="statScenes">0</dd></div>
+        <div><dt>Frames</dt><dd id="statFrames">0</dd></div>
+        <div><dt>Runtime</dt><dd id="statRuntime">0:00</dd></div>
+      </dl>
+    </div>
+
+    <main class="studio-main">
+      <section class="panel" id="panel-board" role="tabpanel" aria-labelledby="tab-board">
+        <div class="panel-head">
+          <div><p class="panel-kicker">Storyboard</p><h1>Build your story.</h1></div>
+          <div class="panel-actions">
+            <button class="btn btn-ghost" id="addScene" type="button">Add scene</button>
+            <button class="btn btn-primary" id="addFrame" type="button">Add frame</button>
+          </div>
+        </div>
+        <section class="start-guide" id="startGuide" aria-labelledby="guideTitle">
+          <div class="start-guide-copy">
+            <h2 id="guideTitle">Start in three simple steps.</h2>
+            <ol class="start-guide-steps">
+              <li><span><strong>Add a scene.</strong> A scene is one part of your story.</span></li>
+              <li><span><strong>Add frames.</strong> Each frame is one shot you plan.</span></li>
+              <li><span><strong>Export.</strong> Print the board or download the shot list.</span></li>
+            </ol>
+          </div>
+          <div class="start-guide-art" aria-hidden="true">
+            <img data-photo="lighthouse" alt="">
+          </div>
+          <button class="icon-button start-guide-close" id="closeGuide" type="button" aria-label="Hide the guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </section>
+        <div class="board-layout" id="boardLayout">
+          <aside class="scene-rail" aria-label="Scenes">
+            <div class="rail-heading"><span>Scenes</span><span id="railCount">01</span></div>
+            <div class="scene-list" id="sceneList"></div>
+          </aside>
+
+          <div class="frame-workspace">
+            <div class="frame-heading">
+              <div class="scene-title">
+                <label class="micro-label" id="sceneLabel" for="sceneName">Scene 01</label>
+                <input id="sceneName" class="scene-name-input" maxlength="60" autocomplete="off">
+              </div>
+              <div class="scene-tools">
+                <span class="frame-count" id="frameCount">0 frames</span>
+                <button class="icon-button" id="sceneUp" type="button" aria-label="Move scene up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+                <button class="icon-button" id="sceneDown" type="button" aria-label="Move scene down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+                <button class="icon-button" id="sceneDelete" type="button" aria-label="Delete scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+              </div>
+            </div>
+            <div class="frame-grid" id="frameGrid"></div>
+            <p class="canvas-hint">Drag frames to reorder them, or use Move earlier and Move later in the frame details. Select a frame to edit it.</p>
+          </div>
+
+          <aside class="inspector" id="inspector" aria-label="Frame details">
+            <div class="inspector-heading">
+              <h2>Frame details</h2>
+              <button class="icon-button sheet-close" id="closeSheet" type="button" aria-label="Close frame details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+            </div>
+            <p class="empty-inspector" id="emptyInspector">Select a frame to shape the moment.</p>
+            <div class="frame-editor" id="frameEditor" hidden>
+              <p class="frame-number-label">Shot <strong id="frameNumber">1.1</strong></p>
+              <div class="field"><label for="frameTitle">Frame title</label><input id="frameTitle" class="field-input" maxlength="70" autocomplete="off"></div>
+              <div class="field-row">
+                <div class="field"><label for="shotType">Shot type</label><select id="shotType" class="field-select"></select></div>
+                <div class="field"><label for="cameraMove">Camera movement</label><select id="cameraMove" class="field-select"></select></div>
+              </div>
+              <div class="field"><label for="frameDescription">Description</label><textarea id="frameDescription" class="field-input" rows="4" maxlength="500"></textarea></div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="frameDuration">Duration</label>
+                  <div class="duration-input"><input id="frameDuration" class="field-input" type="number" min="1" max="120" inputmode="numeric"><span>seconds</span></div>
+                </div>
+                <div class="field"><span class="field-label" id="colorLabel">Colour label</span><div class="swatches" id="colorSwatches" role="group" aria-labelledby="colorLabel"></div></div>
+              </div>
+              <div class="field">
+                <span class="field-label">Reference image</span>
+                <div class="image-box" id="imagePreview"></div>
+                <div class="button-row">
+                  <button class="btn btn-ghost btn-small" id="addImage" type="button">Add image</button>
+                  <button class="btn btn-quiet btn-small" id="removeImage" type="button">Remove image</button>
+                </div>
+                <input id="imageInput" type="file" accept="image/*" hidden>
+              </div>
+              <div class="button-row">
+                <button class="btn btn-ghost btn-small" id="moveEarlier" type="button">Move earlier</button>
+                <button class="btn btn-ghost btn-small" id="moveLater" type="button">Move later</button>
+                <button class="btn btn-ghost btn-small" id="duplicateFrame" type="button">Duplicate</button>
+              </div>
+              <button class="btn btn-danger btn-small" id="deleteFrame" type="button">Remove this frame</button>
+            </div>
+          </aside>
+          <div class="sheet-backdrop" id="sheetBackdrop"></div>
+        </div>
+
+        <section class="studio-story-strip" aria-label="Creative inspiration">
+          <img
+            class="studio-story-image"
+            data-photo="performance"
+            data-width="1400"
+            alt="A camera operator filming a live music performance"
+          >
+          <div class="studio-story-copy">
+            <span class="studio-story-kicker">BEHIND EVERY FRAME</span>
+            <h2>Every great story has a rhythm.</h2>
+            <p>
+              Plan the visuals, find the feeling, and bring each moment
+              to life one frame at a time.
+            </p>
+          </div>
+          <span class="studio-story-index">SCENE / 09</span>
+        </section>
+      </section>
+
+      <section class="panel" id="panel-script" role="tabpanel" aria-labelledby="tab-script" hidden>
+        <div class="panel-head">
+          <div><p class="panel-kicker">Script</p><h1>Write the moment.</h1></div>
+          <img class="panel-art" data-photo="reading" alt="">
+        </div>
+        <div class="script-layout">
+          <div class="script-side">
+            <h2>Write your script here.</h2>
+            <p>Write dialogue and directions. The script is saved with this project.</p>
+            <dl class="script-stats">
+              <div><dt>Words</dt><dd id="statWords">0</dd></div>
+              <div><dt>Characters</dt><dd id="statChars">0</dd></div>
+              <div><dt>Read time</dt><dd id="statRead">0 min</dd></div>
+            </dl>
+            <button class="btn btn-primary" id="frameFromSelection" type="button">Make frame from selection</button>
+            <p class="side-note">Select a line in the script, then turn it into a frame in the current scene.</p>
+          </div>
+          <div class="script-editor-wrap">
+            <label class="micro-label" for="scriptText">Script and notes</label>
+            <textarea id="scriptText" class="script-editor" spellcheck="true" placeholder="FADE IN:&#10;&#10;The city is holding its breath..."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-shots" role="tabpanel" aria-labelledby="tab-shots" hidden>
+        <div class="panel-head">
+          <div><p class="panel-kicker">Production</p><h1>The shot list.</h1></div>
+          <img class="panel-art" data-photo="crowd" alt="">
+          <button class="btn btn-ghost" id="downloadCsvShots" type="button">Download CSV</button>
+        </div>
+        <div class="shot-filters">
+          <div class="field"><label for="shotScene">Scene</label><select id="shotScene" class="field-select"></select></div>
+          <div class="field grow"><label for="shotSearch">Search</label><input id="shotSearch" class="field-input" type="search" placeholder="Title, shot or movement" autocomplete="off"></div>
+        </div>
+        <div class="table-scroll">
+          <table class="shot-table">
+            <thead><tr><th scope="col">Shot</th><th scope="col">Scene</th><th scope="col">Frame</th><th scope="col">Shot type</th><th scope="col">Movement</th><th scope="col">Time</th></tr></thead>
+            <tbody id="shotRows"></tbody>
+          </table>
+        </div>
+        <p class="empty-note" id="shotEmpty" hidden>No frames match. Add frames on the Storyboard tab.</p>
+        <p class="table-total" id="shotTotal"></p>
+      </section>
+
+      <section class="panel" id="panel-export" role="tabpanel" aria-labelledby="tab-export" hidden>
+        <div class="panel-head">
+          <div><p class="panel-kicker">Delivery</p><h1>Take it further.</h1></div>
+          <img class="panel-art" data-photo="pack" alt="">
+        </div>
+        <div class="export-layout">
+          <div class="export-preview">
+            <p class="preview-top">Production board</p>
+            <h2 id="exportTitle">Untitled project</h2>
+            <p id="exportSummary"></p>
+            <div id="exportScenePreview"></div>
+          </div>
+          <div class="export-actions">
+            <h2>Share your board.</h2>
+            <p>Print the storyboard, download the shot list or save a backup file. Your work stays on this device.</p>
+            <button class="btn btn-primary" id="printBoard" type="button">Print storyboard</button>
+            <button class="btn btn-ghost" id="downloadCsv" type="button">Download shot list (CSV)</button>
+            <button class="btn btn-ghost" id="downloadJson" type="button">Download project (JSON)</button>
+            <button class="btn btn-ghost" id="importJson" type="button">Import project</button>
+            <input id="importInput" type="file" accept="application/json,.json" hidden>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="studio-footer">
+      <span>SceneWeaver Studio</span>
+      <span>Local-first workspace. Back up often.</span>
+    </footer>
+  </div>
+
+  <dialog id="projectsDialog" class="dialog" aria-labelledby="projectsTitle">
+    <div class="dialog-body">
+      <div class="dialog-head">
+        <h2 id="projectsTitle">Projects</h2>
+        <button class="icon-button" id="closeProjects" type="button" aria-label="Close projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <h3 class="dialog-subtitle">Start something new</h3>
+      <div class="template-list" id="templateList"></div>
+      <h3 class="dialog-subtitle">Your projects</h3>
+      <ul class="project-list" id="projectList"></ul>
+    </div>
+  </dialog>
+
+  <dialog id="confirmDialog" class="dialog dialog-small" aria-labelledby="confirmTitle">
+    <form method="dialog" class="dialog-body">
+      <h2 id="confirmTitle">Are you sure?</h2>
+      <p id="confirmMessage"></p>
+      <div class="button-row end">
+        <button class="btn btn-ghost" value="cancel">Cancel</button>
+        <button class="btn btn-danger-solid" id="confirmOk" value="ok">Confirm</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="print-area" id="printArea" aria-hidden="true"></div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/photos.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/exporter.js"></script>
+  <script src="js/ui-dialogs.js"></script>
+  <script src="js/ui-board.js"></script>
+  <script src="js/ui-panels.js"></script>
+  <script src="js/ui-welcome.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
