@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#eee4d4">
+  <meta name="description" content="Explore lost and found items with FindIt."><title>FindIt — Community board</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app-page">
+  <header class="app-header wrap">
+    <a class="wordmark" href="index.html"><span class="brand-symbol">f</span><span>find<span class="wordmark-light">it</span><small>LOST & FOUND, RECONNECTED</small></span></a>
+    <nav class="app-nav" aria-label="Main navigation"><button class="nav-tab active" data-view="discover">Discover</button><button class="nav-tab" data-view="report">Make a report</button><button class="nav-tab" data-view="saved">Saved items <span id="saved-count">0</span></button><button class="nav-tab" data-view="guide">Safety guide</button></nav>
+    <a class="back-home" href="index.html">Back to home ↗</a>
+  </header>
+
+  <main class="app-main wrap">
+    <section class="app-view active" id="view-discover">
+      <div class="app-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> THE COMMUNITY BOARD</div><h1>Good things<br><em>find their way.</em></h1><p>Browse recent reports or share something with the community.</p></div><div class="heading-art"><img src="https://images.unsplash.com/photo-1491637639811-60e2756cc1c7?auto=format&fit=crop&w=700&q=80" alt="Travel bag and personal essentials"><span>LOOKING OUT<br>FOR EACH OTHER</span></div></div>
+      <div class="quick-actions"><button class="quick-action" data-open-report="lost"><span class="quick-icon">⌕</span><span><strong>I've lost something</strong><small>Tell the community what to look for</small></span><b>↗</b></button><button class="quick-action" data-open-report="found"><span class="quick-icon">✳</span><span><strong>I've found something</strong><small>Help an item get back to its owner</small></span><b>↗</b></button></div>
+      <div class="board-toolbar"><div><span class="section-kicker">RECENT COMMUNITY REPORTS</span><h2>Take a closer look.</h2></div><div class="board-controls"><label class="search-field"><span>⌕</span><input id="search-items" type="search" placeholder="Search items or places" aria-label="Search items or places"></label><select id="category-filter" aria-label="Filter by category"><option value="all">All categories</option><option>Electronics</option><option>Accessories</option><option>Bags</option><option>Documents</option><option>Clothing</option><option>Other</option></select><select id="type-filter" aria-label="Filter lost or found"><option value="all">Lost & found</option><option value="lost">Lost items</option><option value="found">Found items</option></select></div></div>
+      <div class="items-grid" id="items-grid" aria-live="polite"></div>
+      <div class="empty-message hidden" id="empty-message"><span>✳</span><h3>Nothing here just yet.</h3><p>Try another search or clear your filters.</p><button class="button button-outline" id="clear-filters">Clear filters</button></div>
+    </section>
+
+    <section class="app-view" id="view-report">
+      <div class="inner-page-heading"><div class="eyebrow"><span class="eyebrow-line"></span> ADD TO THE COMMUNITY</div><h1>Every detail<br><em>helps.</em></h1><p>Share only what helps someone recognise the item. Keep personal details private.</p></div>
+      <form class="report-form" id="report-form">
+        <div class="form-main"><div class="form-section-title"><span>01</span><div><h2>What happened?</h2><p>Start with the basics.</p></div></div>
+          <div class="field-grid"><label class="field"><span>Report type *</span><select name="type" id="report-type" required><option value="lost">I lost an item</option><option value="found">I found an item</option></select></label><label class="field"><span>Item category *</span><select name="category" required><option value="">Choose a category</option><option>Electronics</option><option>Accessories</option><option>Bags</option><option>Documents</option><option>Clothing</option><option>Other</option></select></label></div>
+          <label class="field"><span>Item name *</span><input name="title" required maxlength="70" placeholder="e.g. Brown leather wallet"></label>
+          <label class="field"><span>Description *</span><textarea name="description" required maxlength="450" rows="4" placeholder="Colour, brand, unique marks or anything that could help identify it..."></textarea><small class="field-hint">Avoid sharing serial numbers, ID numbers or private information.</small></label>
+          <div class="field-grid"><label class="field"><span>Last seen / found at *</span><input name="place" required maxlength="100" placeholder="e.g. University library"></label><label class="field"><span>Date *</span><input name="date" type="date" required></label></div>
+          <label class="field"><span>Photo URL (optional)</span><input name="image" type="url" placeholder="https://..."><small class="field-hint">Use a public image link. Do not upload documents or images showing private information.</small></label>
+          <div class="form-section-title contact-title"><span>02</span><div><h2>Safe contact</h2><p>Choose how someone can respond.</p></div></div>
+          <label class="field"><span>Display name *</span><input name="contactName" required maxlength="40" placeholder="First name or nickname"></label>
+          <label class="field"><span>Contact method *</span><select name="contactMethod" required><option value="message">FindIt message (demo)</option><option value="email">Email (do not enter a private address in this demo)</option></select></label>
+          <label class="privacy-check"><input type="checkbox" name="confirm" required><span>I confirm this report is accurate and does not expose sensitive personal information.</span></label>
+          <button class="button button-dark submit-report" type="submit">Publish community report <span>↗</span></button>
+        </div>
+        <aside class="form-aside"><img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80" alt="Notebook and everyday belongings"><div><span class="section-kicker">A QUICK REMINDER</span><h3>Kindness first.<br><em>Safety always.</em></h3><p>Meet in a public place, verify ownership with details not shown in the listing, and never share passwords, verification codes or financial information.</p></div></aside>
+      </form>
+    </section>
+
+    <section class="app-view" id="view-saved">
+      <div class="inner-page-heading"><div class="eyebrow"><span class="eyebrow-line"></span> YOUR LITTLE COLLECTION</div><h1>Keep an eye<br>on <em>these.</em></h1><p>Items you save stay in this browser on this device.</p></div><div class="items-grid" id="saved-grid"></div><div class="empty-message" id="saved-empty"><span>♡</span><h3>No saved items yet.</h3><p>When something catches your eye, save it here for later.</p><button class="button button-outline" data-view="discover">Browse reports</button></div>
+    </section>
+
+    <section class="app-view" id="view-guide">
+      <div class="inner-page-heading"><div class="eyebrow"><span class="eyebrow-line"></span> A FEW GOOD RULES</div><h1>Make the return<br><em>a safe one.</em></h1><p>Helping someone is wonderful. Looking after yourself matters just as much.</p></div>
+      <div class="guide-layout"><div class="guide-photo"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1100&q=85" alt="People working together at a table"><span>COMMUNITY CARE / 01</span></div><div class="guide-list"><article><span>01</span><div><h3>Meet somewhere public.</h3><p>Choose a busy, well-lit location. Consider bringing someone you trust.</p></div></article><article><span>02</span><div><h3>Verify before you return.</h3><p>Ask the claimant to describe a detail that is not visible in the public listing.</p></div></article><article><span>03</span><div><h3>Keep private details private.</h3><p>Never publish home addresses, identity numbers, passwords or financial details.</p></div></article><article><span>04</span><div><h3>Watch for suspicious requests.</h3><p>Do not share one-time codes, pay a release fee or open unexpected links.</p></div></article><article><span>05</span><div><h3>Trust your instincts.</h3><p>If a conversation feels uncomfortable, stop responding and seek help.</p></div></article></div></div>
+      <div class="guide-note"><span>✳</span><p><strong>Important:</strong> FindIt is a frontend demonstration. Reports and contact options are stored locally in your browser; no real identity verification or messaging service is connected.</p></div>
+    </section>
+  </main>
+
+  <footer class="app-footer wrap"><a class="wordmark" href="index.html"><span class="brand-symbol">f</span><span>find<span class="wordmark-light">it</span><small>LOST & FOUND, RECONNECTED</small></span></a><span>LOOK AFTER YOUR THINGS. LOOK OUT FOR EACH OTHER.</span><a href="index.html">BACK TO WELCOME ↗</a></footer>
+
+  <dialog class="item-dialog" id="item-dialog"><button class="dialog-close" id="dialog-close" aria-label="Close dialog">×</button><div id="dialog-content"></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/photos.js"></script><script src="js/app.js"></script>
+</body>
+</html>
